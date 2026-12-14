@@ -18,7 +18,7 @@ import "@/scss/globals.scss";
 const poppins = Poppins({
 	variable: "--font-poppins",
 	weight: ["400", "500", "600"],
-	subsets: ["latin"],
+	subsets: ["latin", "latin-ext"],
 });
 
 const inter = Inter({
@@ -31,12 +31,10 @@ export const metadata: Metadata = {
 	metadataBase: new URL(BASE_URL),
 };
 
-// TODO: LEARN THIS
 export function generateStaticParams() {
 	return routing.locales.map((locale) => ({ locale }));
 }
 
-// TODO: LEARN THIS
 export const dynamicParams = false;
 
 type LocaleLayoutProps = {
@@ -49,10 +47,7 @@ export default async function LocaleLayout({
 	params,
 }: Readonly<LocaleLayoutProps>) {
 	const { locale } = await params;
-
 	if (!hasLocale(routing.locales, locale)) notFound();
-
-	// TODO: LEARN THIS
 	setRequestLocale(locale);
 
 	return (

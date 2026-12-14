@@ -37,7 +37,7 @@ const pages = [
 		path: "ordinacni-hodiny",
 		priority: 0.8,
 		changeFrequency: "yearly",
-		lastModified: "2026-11-18",
+		lastModified: "2026-12-14",
 	},
 	{
 		path: "zasady-ochrany-osobnich-udaju",

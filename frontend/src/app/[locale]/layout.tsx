@@ -3,7 +3,7 @@ import { NextIntlClientProvider } from "next-intl";
 import Header from "@/components/layout/Header/Header";
 import Footer from "@/components/layout/Footer/Footer";
 import { Poppins, Inter } from "next/font/google";
-import Banner from "@/components/Banner/Banner";
+// import Banner from "@/components/Banner/Banner";
 import ScrollToTop from "@/utils/ScrollToTop";
 import Loading from "@/components/Loading/Loading";
 import ScrollToTopBtn from "@/components/ScrollToTopBtn/ScrollToTopBtn";
@@ -56,7 +56,7 @@ export default async function LocaleLayout({
 				<ScrollToTop />
 				<NextIntlClientProvider locale={locale}>
 					<Loading />
-					<Banner />
+					{/* <Banner /> */}
 					<FloatContact />
 					<ScrollToTopBtn />
 					<Header />

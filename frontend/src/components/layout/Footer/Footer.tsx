@@ -63,16 +63,6 @@ const Footer = () => {
 									</li>
 								);
 							})}
-						<li>
-							<Link className="footer__link" href="/#services">
-								{t("services_title")}
-							</Link>
-						</li>
-						<li>
-							<Link className="footer__link" href="/#testimonials">
-								{t("testimonials_title")}
-							</Link>
-						</li>
 					</ul>
 				</div>
 				<div>
@@ -111,7 +101,11 @@ const Footer = () => {
 									</li>
 									<li>
 										<PinIcon size={20} />
-										<a href={address.addressUrl} target="_blank">
+										<a
+											href={address.addressUrl}
+											target="_blank"
+											rel="noopener noreferrer"
+										>
 											{address.address}
 										</a>
 									</li>
@@ -159,8 +153,9 @@ const Footer = () => {
 				Website created by{" "}
 				<a
 					className="footer__creator-link"
-					href="https://www.heeeyooo.studio/"
+					href="https://www.heeeyooo.com/"
 					target="_blank"
+					rel="noopener"
 				>
 					heeeyooo studio
 				</a>

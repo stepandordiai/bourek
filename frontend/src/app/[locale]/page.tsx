@@ -167,6 +167,7 @@ export default async function Home({
 						</a>
 					</section>
 					<Testimonials />
+					{/* <!-- Elfsight Google Reviews | Untitled Google Reviews --> */}
 				</Container>
 			</main>
 		</>

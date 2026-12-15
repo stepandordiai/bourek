@@ -2,14 +2,14 @@
 
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import navLinksData from "@/data/nav-links-data.json";
 import addressesData from "@/data/addresses-data.json";
 import React from "react";
 import LngSelect from "@/components/common/LngSelect/LngSelect";
-import { usePathname } from "@/i18n/navigation";
+import { usePathname, Link } from "@/i18n/navigation";
 import Image from "next/image";
 import ChevronDownIcon from "@/components/icons/ChevronDownIcon";
+import FacebookIcon from "@/components/icons/FacebookIcon";
 import "./Header.scss";
 
 const Header = () => {
@@ -17,26 +17,16 @@ const Header = () => {
 	const pathname = usePathname();
 
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
-	const [menuDropdown, setMenuDropdown] = useState(
-		new Array(navLinksData.length).fill(false),
-	);
+	const [menuDropdownOpen, setMenuDropdownOpen] = useState(false);
 
 	const toggleMenu = () => {
 		setIsMenuOpen((prev) => !prev);
-		setMenuDropdown((prev) => prev.map(() => false));
-	};
-
-	const toggleMenuDropdown = (index: number) => {
-		setMenuDropdown((prev) => {
-			const updated = [...prev];
-			updated[index] = !updated[index];
-			return updated;
-		});
+		setMenuDropdownOpen(false);
 	};
 
 	const closeMenu = () => {
 		setIsMenuOpen(false);
-		setMenuDropdown((prev) => prev.map(() => false));
+		setMenuDropdownOpen(false);
 	};
 
 	// Close menu on Esc
@@ -60,7 +50,7 @@ const Header = () => {
 						src="/logo/bourek.png"
 						width={40}
 						height={40}
-						alt="MUDr. Josef Bourek, s.r.o. logo"
+						alt="MUDr. Josef Bourek, s.r.o."
 					/>
 					<span>MUDr. Josef Bourek s.r.o.</span>
 				</Link>
@@ -103,9 +93,6 @@ const Header = () => {
 							</React.Fragment>
 						);
 					})}
-					{/* <a className="header__nav-link" href="tel:+420602273579">
-						{t("appointment_title")}
-					</a> */}
 				</nav>
 				<div
 					style={{
@@ -116,11 +103,10 @@ const Header = () => {
 					}}
 				>
 					<LngSelect />
-					{/* menu-btn */}
 					<button
+						type="button"
 						onClick={toggleMenu}
 						className="burger__container"
-						// TODO: learn this
 						aria-expanded={isMenuOpen}
 						aria-controls="menu"
 					>
@@ -140,11 +126,10 @@ const Header = () => {
 				<nav
 					className={`burger-menu ${isMenuOpen ? "burger-menu--active" : ""}`}
 					id="menu"
-					// TODO: learn this
-					aria-hidden={!isMenuOpen}
+					inert={!isMenuOpen}
 				>
 					<ul className="burger-menu__nav">
-						{navLinksData.map((link, index) => {
+						{navLinksData.map((link) => {
 							return (
 								<React.Fragment key={link.id}>
 									{!link.nestedLinks ? (
@@ -159,24 +144,29 @@ const Header = () => {
 										</li>
 									) : (
 										<li className="burger-menu__select">
-											<div
-												onClick={() => toggleMenuDropdown(index)}
+											<button
+												type="button"
+												onClick={() => setMenuDropdownOpen((prev) => !prev)}
 												className="burger-menu__select-title"
+												aria-expanded={menuDropdownOpen}
+												aria-controls={`menu-dd-${link.id}`}
 											>
 												<span>{t(link.name)}</span>
 												<span
 													className={`burger-menu__dd-btn-icon ${
-														menuDropdown[index]
+														menuDropdownOpen
 															? "burger-menu__dd-btn-icon--active"
 															: ""
 													}`}
 												>
 													<ChevronDownIcon size={40} />
 												</span>
-											</div>
+											</button>
 											<div
+												id={`menu-dd-${link.id}`}
+												inert={!menuDropdownOpen}
 												className={`burger-menu__dd-wrapper ${
-													menuDropdown[index]
+													menuDropdownOpen
 														? "burger-menu__dd-wrapper--active"
 														: ""
 												}`}
@@ -218,19 +208,12 @@ const Header = () => {
 						<a
 							className="burger-menu__footer-link"
 							title="Facebook"
+							aria-label="Facebook"
 							href="https://www.facebook.com/profile.php?id=61575622597789"
 							target="_blank"
+							rel="noopener noreferrer"
 						>
-							<svg
-								xmlns="http://www.w3.org/2000/svg"
-								width="20"
-								height="20"
-								fill="currentColor"
-								className="bi bi-facebook"
-								viewBox="0 0 16 16"
-							>
-								<path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951" />
-							</svg>
+							<FacebookIcon />
 						</a>
 					</footer>
 				</nav>

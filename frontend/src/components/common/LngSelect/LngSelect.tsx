@@ -2,7 +2,7 @@
 
 import { useLocale } from "next-intl";
 import { useEffect, useRef, useState } from "react";
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import ChevronDownIcon from "@/components/icons/ChevronDownIcon";
 import "./LngSelect.scss";
 
@@ -30,58 +30,49 @@ const languages: Lng[] = [
 	},
 ];
 
+// TODO: LEARN THIS: button now Link
 const LngSelect = () => {
 	const locale = useLocale();
 	const pathname = usePathname();
-	const router = useRouter();
-
-	const [lngSelectVisible, setLngSelectVisible] = useState(false);
-	const [selectedLng, setSelectedLng] = useState(
-		languages.find((lng) => lng.locale === locale),
-	);
-
+	const [open, setOpen] = useState(false);
 	const lngSelect = useRef<HTMLDivElement>(null);
-
-	const toggleLngSelect = () => setLngSelectVisible((prev) => !prev);
-
-	// TODO: LEARN THIS
-	const handleLngSelectOption = (lng: Lng) => {
-		// next-intl сама оновить URL, зберігши поточний шлях
-		// Наприклад: /uk/about -> /en/about
-		router.replace(pathname, { locale: lng.locale });
-		setSelectedLng(lng);
-		setLngSelectVisible(false);
-	};
+	const selectedLng = languages.find((lng) => lng.locale === locale);
 
 	useEffect(() => {
-		// TODO: learn this
-		const handleClickNotOnLngSelect = (e: MouseEvent) => {
+		if (!open) return;
+
+		const onClick = (e: MouseEvent) => {
 			if (lngSelect.current && !lngSelect.current.contains(e.target as Node)) {
-				setLngSelectVisible(false);
+				setOpen(false);
 			}
 		};
 
-		document.addEventListener("click", handleClickNotOnLngSelect);
+		// ADDED: Escape closes the menu (keyboard accessibility)
+		const onKey = (e: KeyboardEvent) => {
+			if (e.key === "Escape") setOpen(false);
+		};
 
-		return () =>
-			document.removeEventListener("click", handleClickNotOnLngSelect);
-	}, []);
+		document.addEventListener("click", onClick);
+		document.addEventListener("keydown", onKey);
+		return () => {
+			document.removeEventListener("click", onClick);
+			document.removeEventListener("keydown", onKey);
+		};
+	}, [open]);
 
 	return (
 		<div ref={lngSelect} className="lng-select">
 			<button
-				onClick={toggleLngSelect}
-				className={`lng-select__btn ${
-					lngSelectVisible ? "lng-select__btn--active" : ""
-				}`}
-				aria-expanded={lngSelectVisible}
+				onClick={() => setOpen((prev) => !prev)}
+				className={`lng-select__btn ${open ? "lng-select__btn--active" : ""}`}
+				aria-expanded={open}
 				aria-controls="lng-select-list"
 			>
 				<span className="lng-select__btn-value">{selectedLng?.label}</span>
 				<img width={20} height={20} src={selectedLng?.iconSrc} alt="" />
 				<span
 					className={`lng-select__btn-icon ${
-						lngSelectVisible ? "lng-select__btn-icon--active" : ""
+						open ? "lng-select__btn-icon--active" : ""
 					}`}
 				>
 					<ChevronDownIcon size={20} />
@@ -89,23 +80,27 @@ const LngSelect = () => {
 			</button>
 			<ul
 				className={`lng-select__list ${
-					lngSelectVisible ? "lng-select__list--visible" : ""
+					open ? "lng-select__list--visible" : ""
 				}`}
 				id="lng-select-list"
-				aria-hidden={!lngSelectVisible}
+				inert={!open}
 			>
 				{languages.map((lng) => {
 					return (
 						<li key={lng.locale}>
-							<button
-								onClick={() => handleLngSelectOption(lng)}
+							<Link
+								href={pathname}
+								locale={lng.locale}
+								hrefLang={lng.locale}
+								onClick={() => setOpen(false)}
+								aria-current={lng.locale === locale ? "true" : undefined}
 								className={`lng-select__option ${
-									lng === selectedLng ? "lng-select__option--active" : ""
+									lng.locale === locale ? "lng-select__option--active" : ""
 								}`}
 							>
 								<span>{lng.label}</span>
 								<img width={20} height={20} src={lng.iconSrc} alt="" />
-							</button>
+							</Link>
 						</li>
 					);
 				})}

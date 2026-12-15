@@ -1,12 +1,36 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+// TODO: learn this
+const IMAGE_COUNT = 16;
+const SLOTS = 4;
+const CYCLE_MS = 5000;
+const FADE_MS = 1000;
+const COLORS = [
+	"var(--blue-clr-1)",
+	"var(--blue-clr-2)",
+	"var(--blue-clr-3)",
+	"var(--blue-clr-4)",
+];
+
+function pickNumbers(exclude: number[] = []) {
+	const pool = Array.from({ length: IMAGE_COUNT }, (_, i) => i + 1).filter(
+		(n) => !exclude.includes(n),
+	);
+	for (let i = pool.length - 1; i > 0; i--) {
+		const j = Math.floor(Math.random() * (i + 1));
+		[pool[i], pool[j]] = [pool[j], pool[i]];
+	}
+	return pool.slice(0, SLOTS);
+}
 
 export default function HomeClient() {
 	const [animating, setAnimating] = useState(false);
-	const [randomNumbers, setRandomNumbers] = useState<number[]>([]);
-	const [visible, setVisible] = useState(true);
-	const [loaded, setLoaded] = useState<boolean[]>([false, false, false, false]);
+	const [numbers, setNumbers] = useState<number[]>([]);
+	const [cycle, setCycle] = useState(0);
+	const [loaded, setLoaded] = useState<boolean[]>(Array(SLOTS).fill(false));
+	const numbersRef = useRef<number[]>([]);
 
 	const handleLoad = (i: number) => {
 		requestAnimationFrame(() => {
@@ -15,100 +39,57 @@ export default function HomeClient() {
 	};
 
 	useEffect(() => {
-		setRandomNumbers(
-			Array.from({ length: 4 }, () => Math.floor(Math.random() * 16) + 1),
-		);
+		const first = pickNumbers();
+		numbersRef.current = first;
+		setNumbers(first);
+
+		let timeout: ReturnType<typeof setTimeout>;
 
 		const interval = setInterval(() => {
-			setVisible(false);
+			setLoaded(Array(SLOTS).fill(false));
 			setAnimating((prev) => !prev);
 
-			setTimeout(() => {
-				setRandomNumbers(
-					Array.from({ length: 4 }, () => Math.floor(Math.random() * 16) + 1),
-				);
+			timeout = setTimeout(() => {
+				const next = pickNumbers(numbersRef.current);
+				numbersRef.current = next;
+				setNumbers(next);
+				setCycle((c) => c + 1);
+			}, FADE_MS);
+		}, CYCLE_MS);
 
-				setVisible(true);
-			}, 1000);
-		}, 5000);
-
-		return () => clearInterval(interval);
+		return () => {
+			clearInterval(interval);
+			clearTimeout(timeout);
+		};
 	}, []);
 
-	useEffect(() => {
-		if (!visible) {
-			setLoaded([false, false, false, false]);
-		}
-	}, [visible]);
-
-	const imgClass = (i: number) =>
-		`hero-img ${loaded[i] ? "hero-img--visible" : "hero-img--hidden"}`;
+	const renderSlot = (i: number) => (
+		<div style={{ background: COLORS[i] }} className="hero-img-wrapper">
+			{numbers[i] !== undefined && (
+				<img
+					key={`${cycle}-${numbers[i]}`}
+					onLoad={() => handleLoad(i)}
+					className={`hero-img ${loaded[i] ? "hero-img--visible" : "hero-img--hidden"}`}
+					src={`/clinic/${String(numbers[i]).padStart(2, "0")}-c.jpg`}
+					alt=""
+				/>
+			)}
+		</div>
+	);
 
 	return (
 		<div className="hero-container">
 			<div
 				className={`hero-img-container hero-img-container-top ${animating ? "hero-img-container-top--active" : ""}`}
 			>
-				<div
-					style={{ background: "var(--blue-clr-1)" }}
-					className="hero-img-wrapper"
-				>
-					{randomNumbers.length > 0 && (
-						<img
-							key={randomNumbers[0]}
-							onLoad={() => handleLoad(0)}
-							className={imgClass(0)}
-							src={`/clinic/${randomNumbers[0].toString().padStart(2, "0")}-c.jpg`}
-							alt=""
-						/>
-					)}
-				</div>
-				<div
-					style={{ background: "var(--blue-clr-2)" }}
-					className="hero-img-wrapper"
-				>
-					{randomNumbers.length > 0 && (
-						<img
-							key={randomNumbers[1]}
-							onLoad={() => handleLoad(1)}
-							className={imgClass(1)}
-							src={`/clinic/${randomNumbers[1].toString().padStart(2, "0")}-c.jpg`}
-							alt=""
-						/>
-					)}
-				</div>
+				{renderSlot(0)}
+				{renderSlot(1)}
 			</div>
 			<div
 				className={`hero-img-container hero-img-container-bottom ${animating ? "hero-img-container-bottom--active" : ""}`}
 			>
-				<div
-					style={{ background: "var(--blue-clr-3)" }}
-					className="hero-img-wrapper"
-				>
-					{randomNumbers.length > 0 && (
-						<img
-							key={randomNumbers[2]}
-							onLoad={() => handleLoad(2)}
-							className={imgClass(2)}
-							src={`/clinic/${randomNumbers[2].toString().padStart(2, "0")}-c.jpg`}
-							alt=""
-						/>
-					)}
-				</div>
-				<div
-					style={{ background: "var(--blue-clr-4)" }}
-					className="hero-img-wrapper"
-				>
-					{randomNumbers.length > 0 && (
-						<img
-							key={randomNumbers[3]}
-							onLoad={() => handleLoad(3)}
-							className={imgClass(3)}
-							src={`/clinic/${randomNumbers[3].toString().padStart(2, "0")}-c.jpg`}
-							alt=""
-						/>
-					)}
-				</div>
+				{renderSlot(2)}
+				{renderSlot(3)}
 			</div>
 		</div>
 	);

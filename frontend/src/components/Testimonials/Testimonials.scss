@@ -1,9 +1,16 @@
 @use "@/scss/mixins" as *;
 
+.testimonials {
+	display: flex;
+	flex-direction: column;
+	margin-bottom: 40px;
+}
+
 .home__testimonials-title {
 	padding: 120px 0 40px;
 	font-size: clamp(1.5rem, 5vw, 3rem);
 	color: var(--blue-clr);
+	text-align: center;
 }
 
 .testimonials__link {
@@ -12,7 +19,7 @@
 	padding: 10px;
 	border-radius: 10px;
 	color: #fff !important;
-	margin-bottom: 20px;
+	margin: 0 auto 20px;
 }
 
 .testimonials__card {

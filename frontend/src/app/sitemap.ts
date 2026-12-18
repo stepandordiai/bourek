@@ -2,51 +2,17 @@ import { routing } from "@/i18n/routing";
 import { BASE_URL } from "@/lib/constants";
 import { MetadataRoute } from "next";
 
-const pages = [
-	{
-		path: "",
-		priority: 1.0,
-		changeFrequency: "yearly",
-		lastModified: "2026-12-15",
-	},
-	{
-		path: "cenik",
-		priority: 0.9,
-		changeFrequency: "yearly",
-		lastModified: "2026-12-15",
-	},
-	{
-		path: "galerie-usmevu",
-		priority: 0.8,
-		changeFrequency: "yearly",
-		lastModified: "2026-12-15",
-	},
-	{
-		path: "kontakty",
-		priority: 0.8,
-		changeFrequency: "yearly",
-		lastModified: "2026-12-15",
-	},
-	{
-		path: "nase-klinika",
-		priority: 0.5,
-		changeFrequency: "yearly",
-		lastModified: "2026-12-15",
-	},
-	{
-		path: "ordinacni-hodiny",
-		priority: 0.8,
-		changeFrequency: "yearly",
-		lastModified: "2026-12-15",
-	},
-	{
-		path: "zasady-ochrany-osobnich-udaju",
-		priority: 0.1,
-		changeFrequency: "yearly",
-		lastModified: "2026-12-15",
-	},
-] as const;
+const staticPaths = [
+	"",
+	"/co-nabizime",
+	"/cenik",
+	"/galerie-kliniky",
+	"/ordinacni-doba",
+	"/kontakt",
+	"/gdpr",
+];
 
+// TODO: LEANR THIS
 export default function sitemap(): MetadataRoute.Sitemap {
 	const alternates = (path: string) => ({
 		...Object.fromEntries(
@@ -56,13 +22,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
 	});
 
 	return routing.locales.flatMap((locale) =>
-		pages.map((page) => ({
-			url: `${BASE_URL}/${locale}/${page.path}`.replace(/\/$/, ""),
-			lastModified: page.lastModified,
-			changeFrequency: page.changeFrequency,
-			priority: page.priority,
+		staticPaths.map((path) => ({
+			url: `${BASE_URL}/${locale}/${path}`.replace(/\/$/, ""),
 			alternates: {
-				languages: alternates(page.path ? `/${page.path}` : ""),
+				languages: alternates(path),
 			},
 		})),
 	);

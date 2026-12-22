@@ -10,25 +10,23 @@
 }
 
 .contact__list {
-	@include flex-between-center;
+	display: flex;
+	flex-direction: column;
+}
+
+.contact__link {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
 	flex-wrap: wrap;
-	gap: 10px;
+	font-weight: 500;
+	padding: 10px 0;
+	border-radius: 10px;
+	transition: all 0.3s;
 
-	a {
-		@include flex-center;
-		column-gap: 5px;
-		padding: 10px;
-		border-radius: 10px;
-		transition: all 0.3s;
-
-		&:hover {
-			background: var(--blue-clr-2);
-		}
-
-		// FIXME:
-		svg {
-			color: var(--blue-clr);
-		}
+	&:hover {
+		padding: 10px !important;
+		background: var(--blue-clr-2);
 	}
 }
 
@@ -58,7 +56,6 @@
 	text-align: start;
 	font-size: 24px;
 	color: var(--blue-clr);
-	margin-bottom: 10px;
 }
 
 .contact__map-title {

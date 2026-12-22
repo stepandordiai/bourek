@@ -3,7 +3,6 @@
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import navLinksData from "@/data/nav-links-data.json";
-import addressesData from "@/data/addresses-data.json";
 import React from "react";
 import LngSelect from "@/components/common/LngSelect/LngSelect";
 import { usePathname, Link } from "@/i18n/navigation";
@@ -194,16 +193,30 @@ const Header = () => {
 					</ul>
 					<footer className="burger-menu__footer">
 						<div className="burger-menu__contact">
-							{addressesData.map((address, i) => {
-								return (
-									<React.Fragment key={i}>
-										<p style={{ color: "var(--blue-clr)" }}>{address.place}</p>
-										<a href={`tel:${address.tel.replaceAll(" ", "")}`}>
-											{address.tel}
-										</a>
-									</React.Fragment>
-								);
-							})}
+							<p
+								style={{
+									color: "var(--blue-clr)",
+									fontSize: "1.25rem",
+									fontWeight: "500",
+								}}
+							>
+								Kolín
+							</p>
+							<p style={{ fontWeight: "500" }}>Rehabilitační ordinace</p>
+							<a href="tel:+420773802024">+420 773 802 024</a>
+							<p style={{ fontWeight: "500" }}>Fyzioterapie</p>
+							<a href="tel:+420773802025">+420 773 802 025</a>
+							<p
+								style={{
+									color: "var(--blue-clr)",
+									fontSize: "1.25rem",
+									fontWeight: "500",
+								}}
+							>
+								Český Brod
+							</p>
+							<p style={{ fontWeight: "500" }}>Rehabilitační ordinace</p>
+							<a href="tel:+420773802026">+420 773 802 026</a>
 						</div>
 						<a
 							className="burger-menu__footer-link"

@@ -2,35 +2,21 @@
 
 import { useTranslations } from "next-intl";
 import navLinksData from "@/data/nav-links-data.json";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import CustomDivider from "@/components/CustomDivider/CustomDivider";
-import addressesData from "@/data/addresses-data.json";
-import React, { useState } from "react";
+import { useState } from "react";
 import EnvelopeIcon from "@/components/icons/EnvelopeIcon";
 import PinIcon from "@/components/icons/PinIcon";
 import TelIcon from "@/components/icons/TelIcon";
 import { usePathname } from "@/i18n/navigation";
 import "./Footer.scss";
+import CopyBtn from "@/components/CopyBtn/CopyBtn";
 
 const aboutUsLinks = navLinksData.find((link) => link.id === 2)?.nestedLinks;
-
-// const services = navLinksData.find((link) => link.id === 3)?.nestedLinks;
 
 const Footer = () => {
 	const pathname = usePathname();
 	const t = useTranslations();
-
-	const [btnValueCopied, setBtnValueCopied] = useState(false);
-
-	const handleCopy = (value: string) => {
-		navigator.clipboard.writeText(value);
-
-		setBtnValueCopied(true);
-
-		setTimeout(() => {
-			setBtnValueCopied(false);
-		}, 1500);
-	};
 
 	return (
 		<footer className="footer">
@@ -84,35 +70,55 @@ const Footer = () => {
 				</div>
 				<div>
 					<p>{t("contacts_title")}</p>
-					{addressesData.map((address, i) => {
-						return (
-							<React.Fragment key={i}>
-								<p style={{ marginTop: 10 }}>{address.place}</p>
-								<ul className="footer__contact-list">
-									<li>
-										<TelIcon size={20} />
-										<a href={`tel:${address.tel.replaceAll(" ", "")}`}>
-											{address.tel}
-										</a>
-									</li>
-									<li>
-										<EnvelopeIcon size={20} />
-										<a href={`mailto:${address.email}`}>{address.email}</a>
-									</li>
-									<li>
-										<PinIcon size={20} />
-										<a
-											href={address.addressUrl}
-											target="_blank"
-											rel="noopener noreferrer"
-										>
-											{address.address}
-										</a>
-									</li>
-								</ul>
-							</React.Fragment>
-						);
-					})}
+					<p style={{ marginTop: 10 }}>Kolín</p>
+					<ul className="footer__contact-list">
+						<li style={{ fontWeight: "500" }}>Rehabilitační ordinace</li>
+						<li>
+							<TelIcon size={20} />
+							<a href="tel:+420773802024">+420 773 802 024</a>
+						</li>
+						<li style={{ fontWeight: "500" }}>Fyzioterapie</li>
+						<li>
+							<TelIcon size={20} />
+							<a href="tel:+420773802025">+420 773 802 025</a>
+						</li>
+						<li>
+							<EnvelopeIcon size={20} />
+							<a href="mailto:josef@bourek.cz">josef@bourek.cz</a>
+						</li>
+						<li>
+							<PinIcon size={20} />
+							<a
+								href="https://maps.app.goo.gl/qpbWKMAZ28ndXQRa9"
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								Pod Hroby 271, 280 02 Kolín IV
+							</a>
+						</li>
+					</ul>
+					<p style={{ marginTop: 10 }}>Český Brod</p>
+					<ul className="footer__contact-list">
+						<li style={{ fontWeight: "500" }}>Rehabilitační ordinace</li>
+						<li>
+							<TelIcon size={20} />
+							<a href="tel:+420773802026">+420 773 802 026</a>
+						</li>
+						<li>
+							<EnvelopeIcon size={20} />
+							<a href="mailto:josef@bourek.cz">josef@bourek.cz</a>
+						</li>
+						<li>
+							<PinIcon size={20} />
+							<a
+								href="https://maps.app.goo.gl/SuWAbEfPY9TAUzDE7"
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								Žižkova 282, 282 01 Český Brod
+							</a>
+						</li>
+					</ul>
 				</div>
 				<div>
 					<p style={{ marginTop: 10 }}>MUDr. Josef Bourek s.r.o.</p>
@@ -126,19 +132,7 @@ const Footer = () => {
 							</Link>
 						</li>
 						<li>
-							<span style={{ fontWeight: 600 }}>IČO</span>{" "}
-							<button
-								onClick={() => handleCopy("02478714")}
-								style={
-									btnValueCopied
-										? { cursor: "not-allowed", color: "var(--blue-clr)" }
-										: { cursor: "pointer", color: "#000" }
-								}
-								className="footer__copy-btn"
-								disabled={btnValueCopied}
-							>
-								{btnValueCopied ? "Zkopírováno" : "02478714"}
-							</button>
+							<span style={{ fontWeight: 600 }}>IČO</span> <CopyBtn />
 						</li>
 					</ul>
 				</div>
@@ -153,7 +147,7 @@ const Footer = () => {
 				Website created by{" "}
 				<a
 					className="footer__creator-link"
-					href="https://www.heeeyooo.com/"
+					href="https://www.heeeyooo.com"
 					target="_blank"
 					rel="noopener"
 				>

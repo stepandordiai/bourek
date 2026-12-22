@@ -10,3 +10,11 @@ body {
 	background: #fff;
 	margin-top: 80px;
 }
+
+.link {
+	transition: color 200ms;
+
+	&:hover {
+		color: var(--blue-clr);
+	}
+}

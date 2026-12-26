@@ -1,12 +1,16 @@
 {
+	"nav": {
+		"priceList": "Ceník",
+		"clinicGallery": "Galerie kliniky"
+	},
+
 	"home_title": "Úvod",
 	"about_us_title": "O nás",
 	"services_title": "Služby",
-	"price_list_title": "Ceník",
+	"price_list_title": "Ceník fyzioterapie a akupunktury v Kolíně",
 	"contacts_title": "Kontakty",
 	"offer_title": "Co nabízíme",
 	"clinicHoursTitle": "Ordinační doba",
-	"clinic_gallery_title": "Galerie kliniky",
 	"onlineAppointmentTitle": "Online objednání",
 	"testimonials_title": "Co o nás říkají klienti",
 	"faq_title": "Často kladené otázky",
@@ -35,10 +39,9 @@
 
 	"home": {
 		"meta": {
-			"title": "Rehabilitace a fyzioterapie Kolín | MUDr. Josef Bourek",
-			"desc": "Rehabilitační ordinace v Kolíně a Českém Brodě: fyzioterapie, elektroléčba, lymfodrenáž a léčba bolesti zad a kloubů. Jen na objednání: 602 273 579."
+			"title": "Rehabilitace a fyzioterapie Kolín na pojišťovnu | Bourek",
+			"desc": "Rehabilitační lékař, fyzioterapie a elektroléčba na pojišťovnu. Akupunktura, laser a lymfodrenáž za úhradu. Kolín a Český Brod, jen na objednání."
 		},
-
 		"title": "Pro lepší zdraví a flexibilitu",
 		"secondary_title": "Ordinace rehabilitačního lékaře",
 		"find_out_more": "Zjistit víc",
@@ -47,8 +50,8 @@
 
 	"offer": {
 		"meta": {
-			"title": "Fyzioterapie, lymfodrenáž a akupunktura Kolín | Bourek",
-			"desc": "Rehabilitace Kolín: fyzioterapie a elektroléčba z pojištění, laser, lymfodrenáž, starvac a akupunktura za úhradu. Jen na objednání: 602 273 579."
+			"title": "Akupunktura, fyzioterapie a lymfodrenáž Kolín | Bourek",
+			"desc": "Fyzioterapie a elektroléčba na pojišťovnu (VZP, ČPZP, OZP a další). Akupunktura 550 Kč, lymfodrenáž od 250 Kč, laser 100 Kč. Jen na objednání."
 		},
 
 		"1": "Služby odborného rehabilitačního lékaře",
@@ -62,10 +65,9 @@
 
 	"price_list": {
 		"meta": {
-			"title": "Ceník rehabilitace Kolín | MUDr. Josef Bourek",
-			"desc": "Ceník rehabilitace Kolín: elektroléčba bez doporučení 80 Kč, akupunktura 550 Kč, laser 100 Kč, lymfodrenáž od 250 Kč. Jen na objednání: 602 273 579."
+			"title": "Ceník fyzioterapie a akupunktury Kolín | MUDr. Josef Bourek",
+			"desc": "Fyzioterapie bez doporučení od 350 Kč, akupunktura 550 Kč, kinesiologický rozbor 500 Kč, laser 100 Kč, lymfodrenáž od 250 Kč. Jen na objednání."
 		},
-
 		"procedures": "procedur",
 		"min": "min",
 		"cm": "cm",
@@ -75,9 +77,8 @@
 	"our_team": {
 		"meta": {
 			"title": "Ordinační doba – Rehabilitace Kolín a Český Brod | Bourek",
-			"desc": "Ordinační doba rehabilitace v Kolíně a Českém Brodě. Rehabilitační lékaři a fyzioterapeuti, hodiny po dnech. Objednání na rehabilitaci: 602 273 579."
+			"desc": "Ordinační hodiny rehabilitačních lékařů a fyzioterapie v Kolíně a Českém Brodě, přehledně po dnech. Přijímáme jen objednané pacienty."
 		},
-
 		"profession_type_1": "Rehabilitačního lékaře",
 		"profession_type_2": "Fyzioterapeut",
 		"profession_type_3": "Zdravotní sestra",
@@ -95,17 +96,17 @@
 
 	"clinicGallery": {
 		"meta": {
-			"title": "Fotogalerie ordinace Kolín | MUDr. Josef Bourek",
-			"desc": "Podívejte se na prostředí rehabilitační ordinace v Kolíně: moderní vybavení pro fyzioterapii, elektroléčbu a laser. Pod Hroby. Objednání: 602 273 579."
-		}
+			"title": "Fotogalerie rehabilitace Kolín | MUDr. Josef Bourek",
+			"desc": "Prohlédněte si naši rehabilitační ordinaci v Kolíně: fyzioterapie, elektroléčba a laser na přístrojích BTL. Najdete nás na adrese Pod Hroby 271."
+		},
+		"heading": "Fotogalerie rehabilitační ordinace v Kolíně"
 	},
 
 	"contacts": {
 		"meta": {
 			"title": "Kontakt – Rehabilitace Kolín a Český Brod | Bourek",
-			"desc": "Kontakt a objednání na rehabilitaci: Kolín, Pod Hroby, tel. 602 273 579 a Český Brod, Žižkova, tel. 601 369 198. Jen na objednání."
+			"desc": "Kontakt a objednání na rehabilitaci: Kolín, Pod Hroby, tel. 773 802 024 a Český Brod, Žižkova, tel. 773 802 026. Jen na objednání."
 		},
-
 		"first_name": "Jméno",
 		"last_name": "Příjmení",
 		"email": "E-mail",

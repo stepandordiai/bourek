@@ -6,6 +6,8 @@ import Container from "@/components/Container/Container";
 import WordFileIcon from "@/components/icons/WordFileIcon";
 import "./Offer.scss";
 
+const PAGE = "co-nabizime";
+
 export async function generateMetadata({
 	params,
 }: {
@@ -13,19 +15,18 @@ export async function generateMetadata({
 }): Promise<Metadata> {
 	const { locale } = await params;
 	const t = await getTranslations({ locale, namespace: "offer.meta" });
-	const page = "co-nabizime";
 	const languages = Object.fromEntries(
-		routing.locales.map((l) => [l, `/${l}/${page}`]),
+		routing.locales.map((l) => [l, `/${l}/${PAGE}`]),
 	);
 
 	return {
 		title: t("title"),
 		description: t("desc"),
 		alternates: {
-			canonical: `/${locale}/${page}`,
+			canonical: `/${locale}/${PAGE}`,
 			languages: {
 				...languages,
-				"x-default": `/${routing.defaultLocale}/${page}`,
+				"x-default": `/${routing.defaultLocale}/${PAGE}`,
 			},
 		},
 	};

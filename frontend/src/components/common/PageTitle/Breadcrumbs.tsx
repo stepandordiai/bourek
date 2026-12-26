@@ -1,22 +1,27 @@
-"use client";
-
+import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
-import Link from "next/link";
 import "./Breadcrumbs.scss";
 
-const Breadcrumbs = ({ title }: { title: string }) => {
+type BreadcrumbsProps = {
+	heading?: string;
+	title: string;
+};
+
+const Breadcrumbs = ({ heading, title }: BreadcrumbsProps) => {
 	const t = useTranslations();
 
 	return (
 		<div className="breadcrumbs">
-			<h1 className="breadcrumbs__title">{title}</h1>
-			<div>
+			<h1 className="breadcrumbs__title">{heading ?? title}</h1>
+			<nav>
 				<Link className="breadcrumbs__link" href="/">
 					{t("home_title")}
 				</Link>
-				<span> | </span>
-				<span className="breadcrumbs__link--inactive">{title}</span>
-			</div>
+				<span aria-hidden="true"> | </span>
+				<span className="breadcrumbs__link--inactive" aria-current="page">
+					{title}
+				</span>
+			</nav>
 		</div>
 	);
 };

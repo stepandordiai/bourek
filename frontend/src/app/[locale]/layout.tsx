@@ -31,6 +31,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
 	metadataBase: new URL(BASE_URL),
+	title: "MUDr. Josef Bourek",
 };
 
 export function generateStaticParams() {

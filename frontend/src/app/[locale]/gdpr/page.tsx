@@ -5,6 +5,8 @@ import Breadcrumbs from "@/components/common/PageTitle/Breadcrumbs";
 import PageInfo from "@/components/PageInfo/PageInfo";
 import "./PersonalData.scss";
 
+const PAGE = "gdpr";
+
 export async function generateMetadata({
 	params,
 }: {
@@ -12,19 +14,18 @@ export async function generateMetadata({
 }): Promise<Metadata> {
 	const { locale } = await params;
 	const t = await getTranslations({ locale, namespace: "gdpr.meta" });
-	const page = "gdpr";
 	const languages = Object.fromEntries(
-		routing.locales.map((l) => [l, `/${l}/${page}`]),
+		routing.locales.map((l) => [l, `/${l}/${PAGE}`]),
 	);
 
 	return {
 		title: t("title"),
 		description: t("desc"),
 		alternates: {
-			canonical: `/${locale}/${page}`,
+			canonical: `/${locale}/${PAGE}`,
 			languages: {
 				...languages,
-				"x-default": `/${routing.defaultLocale}/${page}`,
+				"x-default": `/${routing.defaultLocale}/${PAGE}`,
 			},
 		},
 	};

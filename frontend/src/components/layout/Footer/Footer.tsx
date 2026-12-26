@@ -4,7 +4,6 @@ import { useTranslations } from "next-intl";
 import navLinksData from "@/data/nav-links-data.json";
 import { Link } from "@/i18n/navigation";
 import CustomDivider from "@/components/CustomDivider/CustomDivider";
-import { useState } from "react";
 import EnvelopeIcon from "@/components/icons/EnvelopeIcon";
 import PinIcon from "@/components/icons/PinIcon";
 import TelIcon from "@/components/icons/TelIcon";

@@ -1,4 +1,8 @@
 {
+	"nav": {
+		"priceList": "Прайс лист",
+		"clinicgallery": "Галерея клініки"
+	},
 	"home_title": "Головна",
 	"about_us_title": "Про нас",
 	"services_title": "Сервіси",
@@ -6,7 +10,6 @@
 	"contacts_title": "Контакти",
 	"offer_title": "Що ми пропонуємо",
 	"clinicHoursTitle": "Години прийому",
-	"clinic_gallery_title": "Галерея клініки",
 	"onlineAppointmentTitle": "Онлайн-запис",
 	"testimonials_title": "Що кажуть наші клієнти",
 	"faq_title": "Поширені запитання",
@@ -97,7 +100,8 @@
 		"meta": {
 			"title": "Фотогалерея клініки Колін | MUDr. Josef Bourek",
 			"desc": "Подивіться на реабілітаційну клініку в Коліні: сучасне обладнання для фізіотерапії, електротерапії та лазеротерапії. Pod Hroby. Запис: +420 602 273 579."
-		}
+		},
+		"heading": "Fotogalerie rehabilitační ordinace v Kolíně"
 	},
 
 	"contacts": {

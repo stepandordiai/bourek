@@ -1,4 +1,8 @@
 {
+	"nav": {
+		"priceList": "Price list",
+		"clinicGallery": "Clinic gallery"
+	},
 	"home_title": "Home",
 	"about_us_title": "About us",
 	"services_title": "Services",
@@ -6,7 +10,6 @@
 	"contacts_title": "Contacts",
 	"offer_title": "What we offer",
 	"clinicHoursTitle": "Clinic hours",
-	"clinic_gallery_title": "Clinic gallery",
 	"onlineAppointmentTitle": "Online appointment",
 	"testimonials_title": "What our customers say",
 	"faq_title": "Frequently Asked Questions",
@@ -96,7 +99,8 @@
 		"meta": {
 			"title": "Clinic Photo Gallery Kolín | MUDr. Josef Bourek",
 			"desc": "See the rehabilitation clinic in Kolín: modern equipment for physiotherapy, electrotherapy and laser. Pod Hroby, Kolín. Book: +420 602 273 579."
-		}
+		},
+		"heading": "Fotogalerie rehabilitační ordinace v Kolíně"
 	},
 
 	"contacts": {

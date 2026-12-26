@@ -6,6 +6,8 @@ import Container from "@/components/Container/Container";
 import ClinicHoursClient from "./ClinicHoursClient";
 import "./ClinicHours.scss";
 
+const PAGE = "ordinacni-doba";
+
 export async function generateMetadata({
 	params,
 }: {
@@ -13,19 +15,18 @@ export async function generateMetadata({
 }): Promise<Metadata> {
 	const { locale } = await params;
 	const t = await getTranslations({ locale, namespace: "our_team.meta" });
-	const page = "ordinacni-doba";
 	const languages = Object.fromEntries(
-		routing.locales.map((l) => [l, `/${l}/${page}`]),
+		routing.locales.map((l) => [l, `/${l}/${PAGE}`]),
 	);
 
 	return {
 		title: t("title"),
 		description: t("desc"),
 		alternates: {
-			canonical: `/${locale}/${page}`,
+			canonical: `/${locale}/${PAGE}`,
 			languages: {
 				...languages,
-				"x-default": `/${routing.defaultLocale}/${page}`,
+				"x-default": `/${routing.defaultLocale}/${PAGE}`,
 			},
 		},
 	};

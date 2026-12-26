@@ -106,7 +106,10 @@ function ClinicGalleryClient() {
 	return (
 		<>
 			<main>
-				<Breadcrumbs title={t("clinic_gallery_title")} />
+				<Breadcrumbs
+					heading={t("clinicGallery.heading")}
+					title={t("nav.clinicGallery")}
+				/>
 				<Container>
 					<div className="clinic-gallery__masonry">
 						{clinicGallery.map((img, index) => {

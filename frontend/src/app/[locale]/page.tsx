@@ -20,7 +20,7 @@ export async function generateMetadata({
 	);
 
 	return {
-		title: `${t("title")}`,
+		title: t("title"),
 		description: t("desc"),
 		alternates: {
 			canonical: `/${locale}`,
